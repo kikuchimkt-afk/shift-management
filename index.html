@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>シフトマネジメント | ECCベストワン藍住</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Main Header -->
+        <header class="main-header" id="main-header" style="display: none;">
+            <div class="brand">
+                <div class="school-name">ECCベストワン藍住</div>
+                <div class="app-name">シフトマネジメント</div>
+            </div>
+            <div class="user-controls">
+                <span id="current-user-display"></span>
+                <button id="logout-btn" class="btn-text">ログアウト</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Login View -->
+            <section id="login-view" class="view active">
+                <div class="login-card">
+                    <div class="login-header">
+                        <p class="school-label">ECCベストワン藍住</p>
+                        <h1>シフトマネジメント</h1>
+                    </div>
+
+                    <div class="login-tabs">
+                        <button class="tab-btn active" data-tab="tutor-login">講師ログイン</button>
+                        <button class="tab-btn" data-tab="tutor-register">新規登録</button>
+                        <button class="tab-btn" data-tab="admin-login">管理者</button>
+                    </div>
+
+                    <div class="tab-content active" id="tutor-login-tab">
+                        <form id="tutor-login-form">
+                            <div class="input-group">
+                                <label>講師ID</label>
+                                <input type="text" id="login-id" required placeholder="IDを入力">
+                                <p id="login-name-display" class="name-hint"></p>
+                            </div>
+                            <div class="input-group">
+                                <label>パスワード</label>
+                                <input type="password" id="login-pass" required placeholder="パスワード">
+                            </div>
+                            <button type="submit" class="btn primary full">ログイン</button>
+                        </form>
+                    </div>
+
+                    <div class="tab-content" id="tutor-register-tab">
+                        <form id="tutor-register-form">
+                            <div class="input-group">
+                                <label>お名前</label>
+                                <input type="text" id="reg-name" placeholder="例: 山田 太郎" required>
+                            </div>
+                            <div class="input-group">
+                                <label>希望ID</label>
+                                <input type="text" id="reg-id" placeholder="半角英数" required>
+                            </div>
+                            <div class="input-group">
+                                <label>パスワード</label>
+                                <input type="password" id="reg-pass" required>
+                            </div>
+                            <button type="submit" class="btn primary full">登録して開始</button>
+                        </form>
+                    </div>
+
+                    <div class="tab-content" id="admin-login-tab">
+                        <form id="admin-login-form">
+                            <div class="input-group">
+                                <label>管理者パスワード</label>
+                                <input type="password" id="admin-pass" placeholder="Password" required>
+                            </div>
+                            <button type="submit" class="btn primary full">管理者ログイン</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tutor View -->
+            <section id="tutor-view" class="view">
+                <div class="view-header-row"
+                    style="display:flex; justify-content:space-between; align-items:center; padding: 10px 0;">
+                    <h2 style="font-size:1.2rem;">シフト希望</h2>
+                </div>
+                <div class="sticky-controls">
+                    <div class="week-nav">
+                        <button id="prev-week-btn" class="nav-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M15 18l-6-6 6-6" />
+                            </svg>
+                        </button>
+                        <span class="current-period" id="current-week-display">--/-- - --/--</span>
+                        <button id="next-week-btn" class="nav-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="mode-switcher">
+                        <button id="mode-request-btn" class="switch-btn active">希望提出</button>
+                        <button id="mode-confirm-btn" class="switch-btn">確定確認</button>
+                    </div>
+                </div>
+
+                <div class="scroll-container">
+                    <div class="schedule-grid" id="tutor-schedule">
+                        <!-- Grid generated by JS -->
+                    </div>
+                </div>
+
+                <div class="floating-action" id="tutor-action-bar">
+                    <button id="submit-shifts-btn" class="btn primary fab">
+                        <span class="icon">✓</span> 希望を提出
+                    </button>
+                </div>
+            </section>
+
+            <!-- Admin View -->
+            <section id="admin-view" class="view">
+                <div class="admin-header">
+                    <h2>管理者ダッシュボード</h2>
+                </div>
+
+                <div class="admin-grid-wrapper">
+                    <div class="week-nav admin-nav">
+                        <button id="admin-prev-week-btn" class="nav-btn">&lt;</button>
+                        <span id="admin-week-display">--</span>
+                        <button id="admin-next-week-btn" class="nav-btn">&gt;</button>
+                    </div>
+
+                    <div class="scroll-container">
+                        <div class="schedule-grid admin-mode" id="admin-schedule">
+                            <!-- Grid -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-tools">
+                    <div class="tool-card">
+                        <h3>講師登録</h3>
+                        <form id="add-tutor-form" class="compact-form">
+                            <input type="text" id="tutor-name" placeholder="名前" required>
+                            <input type="text" id="tutor-id" placeholder="ID" required>
+                            <button type="submit" class="btn secondary">追加</button>
+                        </form>
+                    </div>
+
+                    <div class="tool-card">
+                        <h3>登録講師一覧 (<span id="tutor-count">0</span>)</h3>
+                        <ul id="tutor-list" class="simple-list"></ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">シフト確定</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <p id="modal-subtitle" class="modal-subtitle">--</p>
+            <div id="modal-tutor-list" class="modal-list"></div>
+            <div class="modal-footer">
+                <button id="save-confirmed-shifts-btn" class="btn primary full">保存する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="firebase_config.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
